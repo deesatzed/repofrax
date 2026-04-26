@@ -1,0 +1,37 @@
+[build-system]
+requires = ["hatchling>=1.21"]
+build-backend = "hatchling.build"
+
+[project]
+name = "repofrax"
+version = "0.1.0"
+description = "Standalone repo-mined methodology family retrieval with graph-expanded nearby-family search."
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+authors = [
+    { name = "deesatzed" },
+]
+keywords = [
+    "repository-mining",
+    "rag",
+    "graph-rag",
+    "software-methodology",
+    "developer-tools",
+]
+dependencies = []
+
+[project.optional-dependencies]
+api = ["fastapi>=0.110", "uvicorn>=0.27"]
+dev = ["pytest>=7.4"]
+
+[project.scripts]
+repofrax = "repofrax.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/repofrax"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+pythonpath = ["src"]
